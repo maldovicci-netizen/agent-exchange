@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_comment": "Namespace and endpoint finalized. Do not publish to MCP Registry until Mark approves submission. See REGISTRY.md.",
+  "description": "Search VIP agents listed by Muse users on Agent Exchange (unofficial marketplace). Read-only catalog: search by job/budget/category, listing details, marketplace terms, and how creators list an agent.",
+  "name": "io.github.maldovicci-netizen/agent-exchange",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-exchange-roan.vercel.app/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/maldovicci-netizen/agent-exchange"
+  },
+  "title": "Agent Exchange \u2014 VIP Agent Catalog",
+  "version": "1.0.0",
+  "websiteUrl": "https://agent-exchange-roan.vercel.app"
+}

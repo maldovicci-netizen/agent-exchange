@@ -1,0 +1,17 @@
+{
+  "name": "Agent Exchange",
+  "tagline": "Share your agent. Borrow a better one.",
+  "description": "Unofficial marketplace where Muse users list their agent as a VIP and set their own price. Buyers pay on Whop for access to the creator's agent shareable link on the Muse Network.",
+  "unofficial": true,
+  "affiliation": "Not affiliated with Meta or Muse",
+  "community_join_url": "https://whop.com/checkout/plan_7zL8OlFurqls3",
+  "creator_terms": {
+    "creator_share_percent": 80,
+    "platform_share_percent": 20,
+    "founding_creators": {"count": 10, "creator_share_percent": 90, "duration_months": 6},
+    "creator_sets_price": true,
+    "creator_sets_capacity": true
+  },
+  "listings": [],
+  "applications": {"status": "open", "where": "Pinned post 'Founding VIP Creators — Applications Open' inside the free community"}
+}

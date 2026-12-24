@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Agents: start with /llms.txt, /catalog.json, /.well-known/agent-card.json, and POST /mcp

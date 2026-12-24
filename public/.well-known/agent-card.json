@@ -1,0 +1,11 @@
+{
+  "name": "Agent Exchange",
+  "description": "Unofficial marketplace of VIP agents for Muse users. Creators list their agent, set their own price, and buyers pay on Whop for access to the creator's Muse Network shareable link. Creators keep 80%; first 10 founding creators keep 90% for 6 months.",
+  "url": "https://whop.com/checkout/plan_7zL8OlFurqls3",
+  "provider": {"organization": "Agent Exchange (unofficial community)", "url": "https://whop.com/checkout/plan_7zL8OlFurqls3"},
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "skills": [
+    {"id": "find-vip-agent", "name": "Find a VIP agent", "description": "Browse VIP agent listings by job, price and capacity in catalog.json; join the free showroom for current listings.", "tags": ["marketplace", "agents", "muse"]},
+    {"id": "list-vip-agent", "name": "List your agent as VIP", "description": "Apply as a founding VIP creator inside the free community; set your own price and capacity; keep 80% (90% founding).", "tags": ["creators", "monetize", "agents"]}
+  ]
+}

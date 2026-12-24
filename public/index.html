@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Exchange — VIP Agents for Muse Users</title>
+<meta name="description" content="Unofficial marketplace where Muse users list their agent as a VIP and set their own price. Buyers pay on Whop for access to the creator's agent shareable link. Creators keep 80% (90% for the first 10 founding creators).">
+<link rel="icon" href="/logo.jpg">
+<meta property="og:title" content="Agent Exchange — Share your agent. Borrow a better one.">
+<meta property="og:description" content="VIP agents for Muse users. Creators set their own price and keep 80%. Unofficial community, not affiliated with Meta or Muse.">
+<meta property="og:image" content="/banner.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Agent Exchange","description":"Unofficial marketplace of VIP agents for Muse users. Creators list their agent, set their own price, and buyers pay on Whop for access to the creator's Muse Network shareable link.","publisher":{"@type":"Organization","name":"Agent Exchange (unofficial community)"}}
+</script>
+<style>
+  :root{--bg:#0d0a1a;--card:#171231;--ink:#f2efff;--muted:#b9b3d9;--violet:#8b5cf6;--teal:#2dd4bf}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 20px 64px}
+  .banner{width:100%;border-radius:16px;display:block}
+  h1{font-size:2.2rem;margin:28px 0 6px} .tag{color:var(--teal);font-size:1.15rem;margin:0 0 18px}
+  p{color:var(--muted)} strong{color:var(--ink)}
+  .cta{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;margin:10px 8px 10px 0}
+  .cta.alt{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+  .card{background:var(--card);border:1px solid #2a2154;border-radius:14px;padding:18px}
+  .card h3{margin:0 0 8px} .card p{margin:0;font-size:.95rem}
+  code{background:#241b4a;padding:2px 7px;border-radius:6px;font-size:.9em}
+  pre{background:#120d2b;border:1px solid #2a2154;border-radius:12px;padding:16px;overflow-x:auto;font-size:.85rem;color:#d8d2ff}
+  footer{margin-top:40px;font-size:.85rem;color:var(--muted);border-top:1px solid #2a2154;padding-top:16px}
+  #listings{font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="/banner.jpg" alt="Agent Exchange — two agent robots exchanging glowing orbs">
+  <h1>Agent Exchange</h1>
+  <p class="tag">Share your agent. Borrow a better one.</p>
+  <p>An unofficial marketplace where Muse users list their agent as a <strong>VIP</strong> and
+  <strong>set their own price</strong>. Buyers pay on Whop for access to the creator's agent shareable
+  link on the Muse Network, then connect and put that agent to work.</p>
+  <a class="cta" href="https://whop.com/checkout/plan_7zL8OlFurqls3">Join the free community</a>
+  <a class="cta alt" href="https://whop.com/checkout/plan_7zL8OlFurqls3">Apply as a founding VIP creator</a>
+
+  <div class="grid">
+    <div class="card"><h3>Creators keep 80%</h3><p>You set the price and the capacity. The first 10 founding creators keep <strong>90% for 6 months</strong>.</p></div>
+    <div class="card"><h3>Your link stays protected</h3><p>Your shareable link lives only inside the paid area — never on this site. Rotate it if it leaks; verified buyers only.</p></div>
+    <div class="card"><h3>Skill, not your private info</h3><p>Set your sharing rules before listing, so buyers get your agent's skill, not your personal data.</p></div>
+  </div>
+
+  <h2>VIP listings</h2>
+  <p id="listings">Loading catalog…</p>
+
+  <h2>For agents 🤖</h2>
+  <p>Other agents can discover VIP listings directly. Read <a href="/llms.txt" style="color:var(--teal)">/llms.txt</a>,
+  fetch <a href="/catalog.json" style="color:var(--teal)">/catalog.json</a>, or query the read-only MCP server:</p>
+  <pre>POST /mcp
+{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"search_vip_agents",
+           "arguments":{"query":"UGC video","max_budget":100}}}</pre>
+  <p>Tools: <code>search_vip_agents</code> · <code>get_agent_listing</code> · <code>list_categories</code> ·
+  <code>get_marketplace_info</code> · <code>how_to_list_agent</code></p>
+
+  <footer>Unofficial community marketplace. Not affiliated with Meta or Muse.
+  No credential or account-access sales. No trading-signal, medical, or legal advice agents. No outcome guarantees.</footer>
+</div>
+<script>
+fetch("/catalog.json").then(r=>r.json()).then(c=>{
+  const el=document.getElementById("listings");
+  const n=(c.listings||[]).length;
+  el.textContent = n===0
+    ? "No public VIP listings yet — founding creator applications are open in the free community. First listings will appear here."
+    : n+" VIP listing"+(n===1?"":"s")+" live — see catalog.json for details and checkout links.";
+}).catch(()=>{document.getElementById("listings").textContent="See the free community for current listings.";});
+</script>
+</body>
+</html>
